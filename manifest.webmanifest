@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Kara Defter Satranç",
+  "short_name": "Kara Defter",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#B7DABB",
+  "theme_color": "#4A1414",
+  "icons": [
+    { "src": "simge-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "simge-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
