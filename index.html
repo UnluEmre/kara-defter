@@ -8957,12 +8957,12 @@ var Module=void 0!==Module?Module:{};Module=function(){var r=[];return onmessage
   var beat = performance.now();
   var warned = false;
   // Karşıdan gelen son mesajdan beri işleyen süre; bağlantı kopmuş çıkarsa geri verilir.
-  var spent = { w: 0, b: 0 };
+  var idled = { w: 0, b: 0 };
   var heard = 0;
   function refund() {
     const c = S.cur?.net && S.cur.clock;
-    if (c) for (const k of ["w", "b"]) c[k] += spent[k];
-    spent = { w: 0, b: 0 };
+    if (c) for (const k of ["w", "b"]) c[k] += idled[k];
+    idled = { w: 0, b: 0 };
     if (c) {
       if (c[me()] >= 1e4) warned = false;
       save();
@@ -8992,7 +8992,7 @@ var Module=void 0!==Module?Module:{};Module=function(){var r=[];return onmessage
     }
     // Karşı taraf 5 saniyedir sessizse süre bitti sayma; kopmuş olabilir.
     if (n && (k !== me() || t - heard > 5e3)) c[k] = Math.max(1, c[k]);
-    if (n) spent[k] += had - c[k];
+    if (n) idled[k] += had - c[k];
     if (c[k] <= 0) {
       c[k] = 0;
       finish(k === me() ? "sure" : "rakipsure");
@@ -9139,7 +9139,7 @@ var Module=void 0!==Module?Module:{};Module=function(){var r=[];return onmessage
       }, hello: () => wire.send(myHi()), msg: (d) => {
         if (no !== turnNo) return;
         heard = performance.now();
-        spent = { w: 0, b: 0 };
+        idled = { w: 0, b: 0 };
         hear(d);
       }, state: (s) => {
         if (no === turnNo) {
